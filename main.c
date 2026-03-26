@@ -45,6 +45,7 @@ int main(int argc, char *argv[]) {
 					
 					if(resposta1>4 || resposta1<1){
 					printf("\n-Resposta invalida");
+					while(getchar() != '\n');
 					}
 				
 				
@@ -74,6 +75,7 @@ int main(int argc, char *argv[]) {
 					
 					if(resposta2>4 || resposta2<1){
 					printf("\n-Resposta invalida");
+					while(getchar() != '\n');
 					}
 				
 					if(resposta2==4){
@@ -100,6 +102,7 @@ int main(int argc, char *argv[]) {
 				
 					if(resposta3>4 || resposta3<1){
 					printf("\n-Resposta invalida");
+					while(getchar() != '\n');
 					}
 				
 					if(resposta3==2){
@@ -126,6 +129,7 @@ int main(int argc, char *argv[]) {
 				
 					if(resposta4>4 || resposta4<1){
 					printf("\n-Resposta invalida");
+					while(getchar() != '\n');
 					}
 				
 				
@@ -153,6 +157,7 @@ int main(int argc, char *argv[]) {
 						
 					if(resposta5>4 || resposta5<1){
 					printf("\n-Resposta invalida");
+					while(getchar() != '\n');
 					}	
 	
 					if(resposta5==1){
@@ -170,6 +175,7 @@ int main(int argc, char *argv[]) {
 					
 					if(final1<1 || final1>2){
 						printf("\n--Opcao Invalida. Tente Novamente");
+						while(getchar() != '\n');
 					}
 				}while(final1<1 || final1>2);
 			}while(final1==1);
@@ -215,12 +221,20 @@ int main(int argc, char *argv[]) {
 				printf("\n--COBRA NA CAIXA!--");
 				printf("\n\nDois exploradores ficaram presos dentro de uma tumba egipcia. \nNo centro da sala, ha cinco caixas: \nUma delas contem o botao para abrir a porta, enquanto uma outra esconde uma cobra mortal. \nA cada rodada o local do botao e da cobra muda de caixa de forma aleatoria");
 				
+				while((nome1<1)||(nome1>2)){
 				printf("\n\nJogador 1 escolha seu nome: \n");
 				for(num=0; num<7; num++){		//OS NOMES COMECAM DO NUMERO NO 0, E SE FOR MENOR QUE 7, SOMA MAIS 1
 					printf("%i) %s\n", num+1, nomes[num]);		//MOSTRAR OS NOMES 7 NOMES (de 0 a 6)
 				}
 				scanf("%i", &nome1);
 				
+				if((nome1<1)||(nome1>2)){
+					printf("invalido");
+					while(getchar() != '\n');
+				}
+				}
+				
+				while((nome2<1)||(nome2>2)){
 				printf("\nJogador 2 escolha seu nome: \n");
 				
 				for(num=0; num<7; num++){		//OOS NOMES COMECAM DO NUMERO NO 0, E SE FOR MENOR QUE 7, SOMA MAIS 1
@@ -228,7 +242,13 @@ int main(int argc, char *argv[]) {
 				}
 				scanf("%i", &nome2);
 				
-				while(nome1==nome2){		//NAO DEIXAR ESCOLHER NOMES IGUAIS
+				if((nome2<1)||(nome2>2)){
+					printf("invalido");
+					while(getchar() != '\n');
+				}
+				}
+				
+				while((nome1==nome2) || ((nome1==nome2) && (nome2<1)||(nome2>2))){		//NAO DEIXAR ESCOLHER NOMES IGUAIS
 					printf("Esse nome ja foi escolhido.");
 					printf("\nJogador 2 escolha seu nome: \n");
 					
@@ -236,6 +256,11 @@ int main(int argc, char *argv[]) {
 					printf("%i) %s\n", num+1, nomes[num]);		//OS NOMES COMECAM DO NUMERO NO 0, E SE FOR MENOR QUE 7, SOMA MAIS 1
 					}
 					scanf("%i", &nome2);
+					
+					if((nome2<1)||(nome2>2)){
+					printf("invalido");
+					while(getchar() != '\n');
+				}
 				}
 				
 				printf("\nJogador 1: %s", nomes[nome1-1]);		//MOSTRAR O NOME ESCOLHIDO POR CADA JOGADOR
@@ -243,9 +268,16 @@ int main(int argc, char *argv[]) {
 				
 				while(jogando==1){		//JOGAR NOVAMENTE OU VOLTAR AO MENU
 					if(vez==0){
+						while((escolha<1)||(escolha>5)){
 						printf("\n\n-Turno de %s-\n", nomes[nome1-1]);
 						printf("\nEscolha uma caixa de 1 a 5: ");
 						scanf("%i", &escolha);
+						
+							if((escolha<1)||(escolha>5)){
+								printf("invalido");
+								while(getchar() != '\n');			 							
+							}
+						}
 					}
 					
 					if(vez==1){
@@ -311,6 +343,7 @@ int main(int argc, char *argv[]) {
 					
 					if(final2<1 || final2>2){
 						printf("\n--Opcao Invalida. Tente Novamente");
+						while(getchar() != '\n');
 					}
 				}while(final2<1 || final2>2);	
 			}
@@ -369,7 +402,7 @@ int main(int argc, char *argv[]) {
 					if(jogo==1){
 						break;		//SE ALGUEM TIVER PERDIDO O JOGO FINALIZA
 					}
-						do{ 			// TESTAR SE A DIVISAO É POSSIVEL
+						do{ 			// TESTAR SE A DIVISAO ? POSSIVEL
 							printf("\n\n-Turno de Jogador 1");
 							printf("\n1) Atacar Oponente");
 							printf("\n2) Dividir Gousma");
@@ -378,6 +411,7 @@ int main(int argc, char *argv[]) {
 							
 							if(acao>2 || acao<1){ 	//P1 ESCOLHEU ACAO INVALIDA
 							printf("\n-Acao invalida. Tente novamente");
+					   	   	while(getchar() != '\n');
 							}
 						
 							if(acao==atacar){ 	 //P1 ESCOLHEU ATACAR
@@ -393,11 +427,12 @@ int main(int argc, char *argv[]) {
 										if(opcao1==1 && p1_furia1==0){		//NAO ATACAR SE A GOUSMA TIVER MORTA
 											
 											printf("\n-Acao invalida, Tente novamente");
+										   	while(getchar() != '\n');
 											
 										}else if(opcao1==2 && p1_furia2==0){	//NAO ATACAR SE A GOUSMA TIVER MORTA
 											
 											printf("\n-Acao invalida, Tente novamente");
-											
+											while(getchar() != '\n');
 										}
 										
 									}while(opcao1==1 && p1_furia1==0 ||opcao1==2 && p1_furia2==0 );		//N DEIXAR OPCAO1 INVALIDA
@@ -446,11 +481,13 @@ int main(int argc, char *argv[]) {
 												}else if(p2_furia2==0){
 													
 													printf("\nAcao invalida, essa Gousma ja morreu. Tente novamente");
+													while(getchar() != '\n');
 												}
 											}
 												
 											if(opcao2>2 || opcao2<1){
 												printf("\nAcao invalida. Tente novamente");
+												while(getchar() != '\n');
 											}
 										}while(opcao2>2 || opcao2<1 || (opcao2==1 && p2_furia1==0) || (opcao2==2 && p2_furia2==0));	//N DEIXAR OPCAO2 INVALIDA
 										if(p2_furia1>5){
@@ -484,6 +521,7 @@ int main(int argc, char *argv[]) {
 												}else if(p2_furia1==0){
 													
 													printf("\nAcao invalida, essa Gousma ja morreu. Tente novamente");
+													while(getchar() != '\n');
 												}
 											}else if(opcao2==2){  	//P2 - GOUSMA 2 VAI SOFRER O ATAQUE
 												if(p2_furia2!=0){
@@ -502,11 +540,13 @@ int main(int argc, char *argv[]) {
 												}else if(p2_furia2==0){
 													
 													printf("\nAcao invalida, essa Gousma ja morreu. Tente novamente");
+													while(getchar() != '\n');
 												}
 											}
 												
 											if(opcao2>2 || opcao2<1){
 												printf("\nAcao invalida. Tente novamente");
+												while(getchar() != '\n');
 											}
 										}while(opcao2>2 || opcao2<1 || (opcao2==1 && p2_furia1==0) || (opcao2==2 && p2_furia2==0));	//N DEIXAR OPCAO2 INVALIDA
 										if(p2_furia1>5){
@@ -519,6 +559,7 @@ int main(int argc, char *argv[]) {
 									
 									if(opcao1>2 || opcao1<1){
 										printf("\nAcao invalida. Tente novamente");
+										while(getchar() != '\n');
 									}
 								}while(opcao1>2 || opcao1<1);		//N DEIXAR ACAO INVALIDA
 								
@@ -597,6 +638,7 @@ int main(int argc, char *argv[]) {
 										
 										if(divisao1>2 || divisao1<1){
 											printf("\nAcao invalida. Tente novamente");
+											while(getchar() != '\n');
 										}
 								
 									}while(divisao1>2 || divisao1<1); 		//N DEIXAR DIVISAO1 INVALIDA
@@ -620,7 +662,7 @@ int main(int argc, char *argv[]) {
 								break;
 							
 							}
-						}while(fimdeturno1==0);		// TESTAR SE A DIVISAO É POSSIVEL
+						}while(fimdeturno1==0);		// TESTAR SE A DIVISAO ? POSSIVEL
 					}while(acao>2 || acao<1);		//TESTAR SE ACAO E VALIDA / FIM DO TURNO 1
 					
 					
@@ -632,7 +674,7 @@ int main(int argc, char *argv[]) {
 						
 					
 					do{			//TURNO DE P2
-					if(jogo==1){ 			// TESTAR SE A DIVISAO É POSSIVEL
+					if(jogo==1){ 			// TESTAR SE A DIVISAO ? POSSIVEL
 						break;
 					}
 					    do{
@@ -644,6 +686,7 @@ int main(int argc, char *argv[]) {
 					
 					        if(acao>2 || acao<1){ 	//P2 ESCOLHEU ACAO INVALIDA
 					            printf("\n-Acao invalida. Tente novamente");
+					        while(getchar() != '\n');
 					        }
 					
 					        if(acao==atacar){ 	 //P2 ESCOLHEU ATACAR
@@ -657,8 +700,10 @@ int main(int argc, char *argv[]) {
 					
 					                    if(opcao1==1 && p2_furia1==0){		//NAO ATACAR SE A GOUSMA TIVER MORTA
 					                        printf("\n-Acao invalida, Tente novamente");
+					                    while(getchar() != '\n');
 					                    }else if(opcao1==2 && p2_furia2==0){	//NAO ATACAR SE A GOUSMA TIVER MORTA
 					                        printf("\n-Acao invalida, Tente novamente");
+					                        while(getchar() != '\n');
 					                    }
 					
 					                }while(opcao1==1 && p2_furia1==0 || opcao1==2 && p2_furia2==0);	//N DEIXAR OPCAO1 INVALIDA
@@ -685,6 +730,7 @@ int main(int argc, char *argv[]) {
 					                                }
 					                            }else{
 					                                printf("\nAcao invalida, essa Gousma ja morreu.");
+					                                while(getchar() != '\n');
 					                            }
 					                        }else if(opcao2==2){  	//P1 - GOUSMA 2 VAI SOFRER O ATAQUE
 					                            if(p1_furia2!=0){
@@ -700,11 +746,13 @@ int main(int argc, char *argv[]) {
 					                                }
 					                            }else{
 					                                printf("\nAcao invalida, essa Gousma ja morreu.");
+					                                while(getchar() != '\n');
 					                            }
 					                        }
 					
 					                        if(opcao2>2 || opcao2<1){
 					                            printf("\nAcao invalida. Tente novamente");
+					                            while(getchar() != '\n');
 					                        }
 					
 					                    }while(opcao2>2 || opcao2<1 || (opcao2==1 && p1_furia1==0) || (opcao2==2 && p1_furia2==0));	//N DEIXAR OPCAO2 INVALIDA
@@ -740,6 +788,7 @@ int main(int argc, char *argv[]) {
 					                                }
 					                            }else{
 					                                printf("\nAcao invalida, essa Gousma ja morreu.");
+					                                while(getchar() != '\n');
 					                            }
 					                        }else if(opcao2==2){  	//P1 - GOUSMA 2 VAI SOFRER O ATAQUE
 					                            if(p1_furia2!=0){
@@ -757,11 +806,13 @@ int main(int argc, char *argv[]) {
 													}
 					                            }else{
 					                                printf("\nAcao invalida, essa Gousma ja morreu.");
+					                                while(getchar() != '\n');
 					                            }
 					                        }
 					
 					                        if(opcao2>2 || opcao2<1){
 					                            printf("\nAcao invalida. Tente novamente");
+					                            while(getchar() != '\n');
 					                        }
 					
 					                    }while(opcao2>2 || opcao2<1 || (opcao2==1 && p1_furia1==0) || (opcao2==2 && p1_furia2==0));	//N DEIXAR OPCAO2 INVALIDA
@@ -775,6 +826,7 @@ int main(int argc, char *argv[]) {
 					
 					                if(opcao1>2 || opcao1<1){
 					                    printf("\nAcao invalida. Tente novamente");
+					                    while(getchar() != '\n');
 					                }
 					
 					            }while(opcao1>2 || opcao1<1);		//N DEIXAR ACAO INVALIDA
@@ -858,6 +910,7 @@ int main(int argc, char *argv[]) {
 					
 					                    if(divisao2>2 || divisao2<1){
 					                        printf("\nAcao invalida. Tente novamente");
+					                        while(getchar() != '\n');
 					                    }
 					
 					                }while(divisao2>2 || divisao2<1);
@@ -896,6 +949,7 @@ int main(int argc, char *argv[]) {
 						
 						if(final3<1 || final3>2){
 							printf("\n--Opcao Invalida. Tente Novamente");
+							while(getchar() != '\n');
 						}
 					}while(final3<1 || final3>2);		//APENAS ACEITAR RESPOSTA VALIDA
 	
@@ -908,10 +962,13 @@ int main(int argc, char *argv[]) {
 			printf("\n\nOBRIGADO POR JOGAR!");
 			return 0;
 		}
+		if((selecao<1)||(selecao>4)){
+			printf("acao invalida");
+			while(getchar() != '\n');
+		}
 	}
 }
 	
 	
 	
-
 
